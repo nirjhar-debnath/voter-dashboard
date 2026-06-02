@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: voter-dashboard
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    autoDeploy: true
+    healthCheckPath: /api/files
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: DATA_DIR
+        value: /data
+    # Persistent disk requires a paid plan. Uncomment to keep DB + PDFs across deploys:
+    # disk:
+    #   name: voter-data
+    #   mountPath: /data
+    #   sizeGB: 1
